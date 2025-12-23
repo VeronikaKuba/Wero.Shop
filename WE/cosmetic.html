@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+
+<title> Cosmetic Bag Red </title>
+  <style>
+    .buy{
+      background-image: url("buy.jpg");
+      background-size: cover;
+    }
+    .folder{
+      text-align: center;
+      margin-top: 105px;
+      margin-left: 30%;
+      padding: 20px;
+      background-image: url("foto3.jpg");
+      background-size: cover;
+      background-position: 0.1px;
+      border-color: #83aec7;
+      height: 400px;
+      width: 430px;
+      border: 2px solid #6dabcf;
+      margin-bottom: 125px;
+
+
+    }
+    input[type="text"]{
+      font-size: 23px;
+      margin: 16px;
+      background-color:white;
+      border: 3px black;
+      color: #253E4C;
+      text-align: left;
+      border-radius: 5px;
+    }
+    label[for="product"]{
+      font-size: 24px;
+      margin: 10px;
+      background-color:white;
+      border: 3px black;
+      color: #60879cf8;
+      text-align: left;
+      border-radius: 5px;
+      padding: 5px;
+
+    }
+    select[id="product"]{
+      font-size: 21px;
+      margin: 10px;
+      background-color:rgba(76, 102, 114, 0.863);
+      border: 3px black;
+      color: hsla(230, 37%, 97%, 0.769);
+      text-align: left;
+      border-radius: 5px;
+      padding: 5px;
+
+    }
+    textarea[name="message"]{
+      font-size: 23px;
+      margin: 10px;
+      background-color: white;
+      border: 3px black;
+      color: #253E4C;
+       text-align: left;
+       border-radius: 5px;
+       
+
+    }
+    button[type="submit"]{
+      font-size: 33px;
+      background-color:white;
+      border: 3px black;
+       color: #253E4C;
+      margin-top: 15px;
+      border-radius: 5px;
+    }
+
+    .return{
+         
+         width: 120px;
+         height: 50px;
+         text-align: center;
+     
+         
+    }
+  </style>
+
+</head>
+<body class="buy">
+
+  <pre id="out"></pre>
+
+  <div class="return">
+    <a href="index.html"><h2>👈 return </h2></a>
+  </div>
+
+  <div class="folder">
+  <form id="myForm">
+    <label for="product">Your Order</label><br>
+    <select id="product" name="product" style="margin:10px;">
+      <option value="cosmetic bag red">Cosmetic Bag Red - $550</option>
+      <option value="cosmetic bag blue">Blue Bag - $1200</option>
+      <option value="cosmetic bag pink">Red Bag - $1200</option>
+      <option value="cosmetic bag yellow">Capybara Bag - $400</option>
+      <option value="cosmetic bag green">Summer Bag - $800</option>
+      <option value="pumpkin toy">Pumpkin Toy - $450</option>
+      <option value="christmas tree toy">Christmas Tree Toy - $400</option>
+      <option value="winter set">Winter Set - $950</option>
+      <option value="spider hat">Spider Hat - $400</option>
+      <option value="spiderman toy">SpiderMan Toy - $200</option>
+    </select><br>
+
+    <input type="text" name="name" placeholder="Your Name" required><br>
+    <input type="text" name="instagram" placeholder="Your Instagram" required><br>
+    <input type="text" name="color" placeholder="Which Color?" required><br>
+    <textarea name="message" placeholder="Your Сomment" ></textarea><br>
+    <button type="submit">Send!</button>
+  </form>
+
+  <div id="output"></div>
+</div>
+
+<script>
+const AIRTABLE_TOKEN = "pat8YDeyDwDpc9E0s.f9c499e61f7cca87624c4aee9e30bde91d85cc3e05ddc197be351f7c078308e5";
+const BASE_ID = "app7ug5DvAgmo7xY7";
+const TABLE_NAME = "Table 1";
+
+// Отримуємо форму та блок для повідомлень
+const form = document.getElementById("myForm");
+const output = document.getElementById("output");
+
+form.addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  const data = {
+    fields: {
+      Name: form.name.value,
+      Instagram: form.instagram.value,
+      Product: form.product.value,
+      Color: form.color.value,
+      Comment: form.message.value
+    }
+  };
+
+  try {
+    const res = await fetch(`https://api.airtable.com/v0/${BASE_ID}/${TABLE_NAME}`, {
+      method: "POST",
+        headers: {
+    "Authorization": `Bearer ${AIRTABLE_TOKEN}`, // пробіл після Bearer
+    "Content-Type": "application/json"
+  },
+      body: JSON.stringify(data)
+    });
+
+    if (!res.ok) {
+      const err = await res.text();
+      console.error(err);
+      output.textContent = "❌ Помилка надсилання";
+      return;
+    }
+
+    output.textContent = "✅ Замовлення надіслано!";
+    form.reset();
+
+  } catch (err) {
+    console.error(err);
+    output.textContent = "❌ Серверна помилка";
+  }
+});
+</script>
+
+
+  
+
+</body>
+
+</html>
